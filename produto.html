@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futdeal — Detalhes do Produto</title>
+    <link rel="stylesheet" href="futdeal.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+<body class="font-body antialiased">
+    <!-- OVERLAY -->
+    <div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+    <!-- CART DRAWER -->
+    <div class="drawer" id="cartDrawer" style="padding:0">
+        <div style="padding:24px;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;justify-content:space-between">
+            <h3 style="font-weight:800;font-size:1.25rem">Seu Carrinho</h3>
+            <button onclick="closeAll()" style="background:none;border:none;cursor:pointer"><span class="material-symbols-rounded">close</span></button>
+        </div>
+        <div id="cartItems" style="padding:24px;overflow-y:auto;max-height:calc(100vh - 250px)">
+            <!-- Injected by JS -->
+        </div>
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:24px;background:#fff;border-top:1px solid #f3f4f6">
+            <div style="display:flex;justify-content:space-between;margin-bottom:20px">
+                <span style="font-weight:600;color:#6b7280">Subtotal</span>
+                <span id="cartTotal" style="font-weight:800;font-size:1.25rem;color:#009C3B">R$ 0,00</span>
+            </div>
+            <button onclick="window.location.href='checkout.html'" style="width:100%;padding:18px;background:#009C3B;color:#fff;border:none;border-radius:14px;font-weight:800;font-size:1rem;cursor:pointer">FINALIZAR COMPRA</button>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 bg-white" style="backdrop-filter:blur(12px);border-bottom:1px solid #f3f4f6">
+        <div class="site-header-inner" style="max-width:1280px;margin:0 auto;padding:0 32px;height:80px;display:flex;align-items:center;justify-content:space-between">
+            <a href="code.html" style="text-decoration:none;display:flex;align-items:center;gap:10px">
+                <div style="width:40px;height:40px;background:#009C3B;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff">
+                    <span class="material-symbols-rounded" style="font-size:24px">sports_soccer</span>
+                </div>
+                <span style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:-0.02em;color:#111827">FUT<span style="color:#009C3B">DEAL</span></span>
+            </a>
+            <div style="display:flex;align-items:center;gap:24px">
+                <button onclick="openCart()" style="background:none;border:none;cursor:pointer;position:relative;padding:8px">
+                    <span class="material-symbols-rounded">shopping_bag</span>
+                    <span id="cartBadge" style="position:absolute;top:0;right:0;background:#009C3B;color:#fff;font-size:10px;width:18px;height:18px;border-radius:50%;display:none;align-items:center;justify-content:center;font-weight:700">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main style="max-width:1280px;margin:60px auto;padding:0 32px">
+        <div id="productDetailContent">
+            <!-- Loading state -->
+            <div style="padding:100px;text-align:center;color:#6b7280">Carregando produto...</div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer style="background:#fff;border-top:1px solid #f3f4f6;padding:80px 32px 40px">
+        <div style="max-width:1280px;margin:0 auto;text-align:center">
+            <div style="display:inline-flex;align-items:center;gap:10px;margin-bottom:24px">
+                <div style="width:32px;height:32px;background:#009C3B;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff">
+                    <span class="material-symbols-rounded" style="font-size:20px">sports_soccer</span>
+                </div>
+                <span style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.2rem;color:#111827">FUT<span style="color:#009C3B">DEAL</span></span>
+            </div>
+            <p style="color:#6b7280;margin:0">© 2026 Futedeal. Todos os direitos reservados. Sua loja oficial de seleções.</p>
+        </div>
+    </footer>
+
+    <script src="futdeal.js"></script>
+    <script>
+        // Trigger specific loading for this page
+        window.addEventListener('DOMContentLoaded', () => {
+            if (typeof initProductDetailPage === 'function') {
+                initProductDetailPage();
+            }
+        });
+    </script>
+</body>
+</html>
